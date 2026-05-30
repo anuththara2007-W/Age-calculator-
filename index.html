@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CHRONOAGE — Personal Temporal Observatory</title>
+    <meta
+      name="description"
+      content="CHRONOAGE translates your life into planetary years, human motion, future milestones, and the scale of existence."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="ambient" aria-hidden="true"></div>
+    <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="#hero">
+          <span class="brand-mark">C</span>
+          <span>CHRONOAGE</span>
+        </a>
+        <div class="status">
+          <span class="status-dot"></span>
+          <span>Personal Temporal Observatory</span>
+        </div>
+        <nav class="chapters" aria-label="Chapter navigation">
+          <a href="#hero">01 / Hero</a>
+          <a href="#solar">02 / Solar</a>
+          <a href="#motion">03 / Motion</a>
+          <a href="#timeline">04 / Timeline</a>
+          <a href="#future">05 / Future</a>
+          <a href="#existence">06 / Existence</a>
+          <a href="#origin">07 / Origin</a>
+          <a href="#archive">08 / Archive</a>
+        </nav>
+      </header>
+
+      <main class="experience" id="experience">
+        <!-- 01 HERO -->
+        <section class="chapter hero reveal" id="hero">
+          <div class="chapter-inner hero-grid">
+            <div>
+              <p class="eyebrow">Time has been moving through you</p>
+              <h1>YOU ARE A <span class="accent">MOMENT</span> IN MOTION.</h1>
+              <p class="hero-quote unlock-copy">
+                Enter your birth date once and CHRONOAGE becomes a personal
+                observatory translating your life into planetary years, human
+                motion, future milestones, and the scale of existence itself.
+              </p>
+
+              <form id="birthForm" class="unlock-form" novalidate>
+                <div class="field">
+                  <label for="birthInput">Date of Birth</label>
+                  <input
+                    type="date"
+                    id="birthInput"
+                    name="birthInput"
+                    required
+                  />
+                </div>
+                <button class="cta" type="submit">Unlock Experience</button>
+                <button class="ghost-button" type="button" data-reset-birth>
+                  Reset
+                </button>
+              </form>
+              <div class="notice" id="birthNote">
+                Enter your birth date to unlock the observatory.
+              </div>
+
+              <div class="hero-metrics">
+                <article class="metric-card panel">
+                  <div class="metric-label">Age Now</div>
+                  <div class="metric-value" id="heroAge">—</div>
+                  <div class="metric-note">
+                    Earth years, recalibrated every second.
+                  </div>
+                </article>
+                <article class="metric-card panel">
+                  <div class="metric-label">Days Lived</div>
+                  <div class="metric-value" id="heroDays">—</div>
+                  <div class="metric-note">
+                    The full count of days that have passed.
+                  </div>
+                </article>
+                <article class="metric-card panel">
+                  <div class="metric-label">Seconds Alive</div>
+                  <div class="metric-value" id="heroSeconds">—</div>
+                  <div class="metric-note">
+                    A live counter updated in real time.
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="hero-side">
+              <div class="panel hero-card">
+                <div class="side-title">Live Orbital Reference</div>
+                <div class="orbital-ring">
+                  <svg viewBox="0 0 260 260" aria-hidden="true">
+                    <circle
+                      cx="130"
+                      cy="130"
+                      r="118"
+                      fill="none"
+                      stroke="rgba(0,0,0,0.06)"
+                      stroke-width="10"
+                    ></circle>
+                    <circle
+                      id="heroGauge"
+                      cx="130"
+                      cy="130"
+                      r="118"
+                      fill="none"
+                      stroke="#0071e3"
+                      stroke-width="10"
+                      stroke-linecap="round"
+                      stroke-dasharray="741"
+                      stroke-dashoffset="741"
+                    ></circle>
+                    <circle
+                      cx="130"
+                      cy="130"
+                      r="76"
+                      fill="none"
+                      stroke="rgba(0,0,0,0.04)"
+                      stroke-width="6"
+                    ></circle>
+                  </svg>
+                  <div class="orbital-center">
+                    <div class="orbital-value" id="heroNextBirthday">—</div>
+                    <div class="orbital-label" id="heroGaugeLabel">AGE / —</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="inline-grid">
+                <article class="metric-card panel">
+                  <div class="metric-label">Next Birthday</div>
+                  <div class="metric-value" id="heroPulse">—</div>
+                  <div class="metric-note">
+                    Countdown to the next annual orbit.
+                  </div>
+                </article>
+                <article class="metric-card panel">
+                  <div class="metric-label">Personal Time</div>
+                  <div class="metric-value">LIVE</div>
+                  <div class="metric-note">
+                    Observatory responds continuously.
+                  </div>
+                </article>
+              </div>
+
+              <div class="scroll-note">
+                ↓ Scroll through the seven chapters below
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 SOLAR -->
+        <section class="chapter reveal locked" id="solar">
+          <div class="chapter-inner chapter-split">
+            <div>
+              <div class="chapter-label">02 / Solar System Age</div>
+              <h2 class="section-title">
+                YOUR LIFE TRANSLATED ACROSS THE PLANETS.
+              </h2>
+              <p class="section-copy">
+                Hover a planet to see how old you are in that world's year. The
+                solar system becomes a comparative instrument your timeline
+                stretched, compressed, and reframed by orbital scale.
+              </p>
+
+              <div
+                class="panel solar-stage reveal"
+                id="solarStage"
+                style="margin-top: 2rem"
+              >
+                <div class="solar-stage-frame">
+                  <canvas id="solarCanvas"></canvas>
+                  <div class="solar-overlay">
+                    <div class="pill">
+                      <b id="planetScale">-</b><span>orbital ratio</span>
+                    </div>
+                    <div class="pill">
+                      <b id="planetClass">Reference Frame</b
+                      ><span>selected world</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="panel planet-panel reveal">
+              <div class="side-title">Planet Report</div>
+              <div class="stack">
+                <div>
+                  <div class="metric-label" id="planetName">Earth</div>
+                  <div class="side-stat" id="planetAge">-</div>
+                  <p class="side-copy" id="planetNote">
+                    Select a planet to compare your age against its year length.
+                  </p>
+                </div>
+                <div>
+                  <div class="metric-label">Orbital Period</div>
+                  <div class="metric-value" id="planetPeriod">-</div>
+                </div>
+              </div>
+              <div class="planet-list" id="planetList"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- 03 MOTION -->
+        <section class="chapter reveal locked" id="motion">
+          <div class="chapter-inner">
+            <div class="chapter-label">03 / Life in Motion</div>
+            <h2 class="section-title">
+              THE INVISIBLE MOVEMENT OF A HUMAN LIFE.
+            </h2>
+            <p class="section-copy">
+              The body is always in motion, even when it feels still. This
+              chapter turns lived time into measurable movement heartbeats,
+              breaths, dreams, sunsets, and the distance your planet has carried
+              you.
+            </p>
+
+            <div class="motion-grid">
+              <article class="motion-card metric-card panel">
+                <div class="metric-label">Heartbeats</div>
+                <div class="metric-value" id="motionHeartbeats">—</div>
+              </article>
+              <article class="motion-card metric-card panel">
+                <div class="metric-label">Breaths</div>
+                <div class="metric-value" id="motionBreaths">—</div>
+              </article>
+              <article class="motion-card metric-card panel">
+                <div class="metric-label">Hours Slept</div>
+                <div class="metric-value" id="motionSleep">—</div>
+              </article>
+              <article class="motion-card metric-card panel radial-wrap">
+                <svg viewBox="0 0 220 220" aria-hidden="true">
+                  <circle
+                    cx="110"
+                    cy="110"
+                    r="90"
+                    fill="none"
+                    stroke="rgba(0,0,0,0.06)"
+                    stroke-width="16"
+                  ></circle>
+                  <circle
+                    id="motionGauge"
+                    cx="110"
+                    cy="110"
+                    r="90"
+                    fill="none"
+                    stroke="#0071e3"
+                    stroke-width="16"
+                    stroke-linecap="round"
+                    stroke-dasharray="565"
+                    stroke-dashoffset="565"
+                  ></circle>
+                </svg>
+                <div class="orbital-center">
+                  <div class="orbital-value" id="motionGaugeText">-</div>
+                  <div class="orbital-label">Life Elapsed</div>
+                </div>
+              </article>
+              <article class="motion-card metric-card panel">
+                <div class="metric-label">Distance Traveled</div>
+                <div class="metric-value" id="motionDistance">-</div>
+              </article>
+              <article class="motion-card metric-card panel">
+                <div class="metric-label">Sunsets</div>
+                <div class="metric-value" id="motionSunsets">-</div>
+              </article>
+              <article class="motion-card metric-card panel">
+                <div class="metric-label">Moon Orbits</div>
+                <div class="metric-value" id="motionMoon">-</div>
+              </article>
+              <article class="motion-card metric-card panel">
+                <div class="metric-label">Dream Cycles</div>
+                <div class="metric-value" id="motionDreams">-</div>
+              </article>
+              <article class="motion-card metric-card panel full-width">
+                <div class="metric-label">Seconds Alive</div>
+                <div class="metric-value" id="motionSeconds">-</div>
+                <div class="metric-note">
+                  You have spent this long moving through time.
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 TIMELINE -->
+        <section class="chapter reveal locked" id="timeline">
+          <div class="chapter-inner timeline-shell">
+            <div class="chapter-label">04 / Temporal Timeline</div>
+            <h2 class="section-title">YOU EXIST INSIDE HISTORY.</h2>
+            <p class="section-copy">
+              Milestones, world events, and future birthdays form one continuous
+              line. The timeline below places your life inside the larger motion
+              of the era you were born into.
+            </p>
+
+            <div class="panel">
+              <div class="timeline-rail" id="timelineRail"></div>
+            </div>
+            <div class="history-grid" id="historyRail"></div>
+          </div>
+        </section>
+
+        <!-- 05 FUTURE -->
+        <section class="chapter reveal locked" id="future">
+          <div class="chapter-inner future-layout">
+            <div>
+              <div class="chapter-label">05 / Future Simulation</div>
+              <h2 class="section-title">A TIME MACHINE FOR ONE LIFE.</h2>
+              <p class="section-copy">
+                Pick any future date and CHRONOAGE projects the version of you
+                that will exist there age, heartbeats, moon orbits, and the
+                distance Earth will have carried you.
+              </p>
+
+              <div class="future-form panel" style="margin-top: 2rem">
+                <div class="field">
+                  <label for="futureInput">Select Future Date</label>
+                  <input type="date" id="futureInput" />
+                </div>
+                <div class="notice" id="futureStatus">
+                  Choose a date after your birth date.
+                </div>
+                <div class="row">
+                  <div class="pill">
+                    <b id="footerYear">-</b><span>current year</span>
+                  </div>
+                  <button class="cta" type="button" data-reset-birth>
+                    Change Birth Date
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="future-output">
+              <article class="future-banner panel">
+                <div class="metric-label">Future Age</div>
+                <div class="metric-value" id="futureAge">-</div>
+                <p class="future-copy">
+                  The next version of your timeline, projected in motion.
+                </p>
+              </article>
+              <article class="metric-card panel">
+                <div class="metric-label">Days Ahead</div>
+                <div class="metric-value" id="futureDays">-</div>
+              </article>
+              <article class="metric-card panel">
+                <div class="metric-label">Heartbeats Ahead</div>
+                <div class="metric-value" id="futureHeartbeats">-</div>
+              </article>
+              <article class="metric-card panel">
+                <div class="metric-label">Moon Orbits Ahead</div>
+                <div class="metric-value" id="futureMoon">-</div>
+              </article>
+              <article class="metric-card panel">
+                <div class="metric-label">Earth Revolutions</div>
+                <div class="metric-value" id="futureRevolutions">-</div>
+              </article>
+              <article class="metric-card panel full-width">
+                <div class="metric-label">Future Milestone</div>
+                <div class="metric-value" id="futureMilestone">-</div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 EXISTENCE -->
+        <section class="chapter reveal locked" id="existence">
+          <div class="chapter-inner exist-layout">
+            <div>
+              <div class="chapter-label">06 / Existential Scale</div>
+              <h2 class="section-title">
+                YOUR LIFESPAN AS A SHINING, SHRINKING LIGHT.
+              </h2>
+              <p class="section-copy">
+                This chapter compresses the human lifespan, humanity's age, and
+                Earth's age into one emotional scale. Not a reminder of limits -
+                a reminder of scale.
+              </p>
+
+              <div class="exist-visual panel" style="margin-top: 2rem">
+                <div class="life-ring">
+                  <svg viewBox="0 0 320 320" aria-hidden="true">
+                    <circle
+                      cx="160"
+                      cy="160"
+                      r="128"
+                      fill="none"
+                      stroke="rgba(0,0,0,0.06)"
+                      stroke-width="18"
+                    ></circle>
+                    <circle
+                      id="existLifeBar"
+                      cx="160"
+                      cy="160"
+                      r="128"
+                      fill="none"
+                      stroke="#0071e3"
+                      stroke-width="18"
+                      stroke-linecap="round"
+                      stroke-dasharray="804"
+                      stroke-dashoffset="804"
+                    ></circle>
+                  </svg>
+                  <div class="orbital-center">
+                    <div class="orbital-value" id="existLife">-</div>
+                    <div class="orbital-label">of average life</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="comparison-list">
+              <article class="comparison panel">
+                <div class="comparison-head">
+                  <div>
+                    <div class="metric-label">Human Lifespan</div>
+                    <div class="metric-value" id="existHumanity">-</div>
+                  </div>
+                  <div class="pill">Average / 300,000 years</div>
+                </div>
+                <div class="comparison-bar">
+                  <i id="existHumanBar" style="width: 0%"></i>
+                </div>
+              </article>
+              <article class="comparison panel">
+                <div class="comparison-head">
+                  <div>
+                    <div class="metric-label">Earth Age Compression</div>
+                    <div class="metric-value" id="existEarth">-</div>
+                  </div>
+                  <div class="pill">Earth / 4.54B years</div>
+                </div>
+                <div class="comparison-bar">
+                  <i id="existEarthBar" style="width: 0%"></i>
+                </div>
+              </article>
+              <article class="comparison panel">
+                <div class="metric-label">Cosmic Comparison</div>
+                <div class="metric-value" id="existComparison">-</div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07 ORIGIN -->
+        <section class="chapter reveal locked" id="origin">
+          <div class="chapter-inner origin-layout">
+            <div>
+              <div class="chapter-label">07 / Origin</div>
+              <h2 class="section-title">
+                THE MOMENT YOUR TIMELINE BECAME REAL.
+              </h2>
+              <p class="section-copy">
+                This chapter reframes your birth date as a coordinate in history
+                - the season, weekday, decade, and annual position that formed
+                the first frame of your life.
+              </p>
+            </div>
+
+            <div class="origin-grid">
+              <article class="metric-card panel origin-card">
+                <div class="metric-label">Birth Date</div>
+                <div class="metric-value" id="originDate">-</div>
+              </article>
+              <article class="metric-card panel origin-card">
+                <div class="metric-label">Weekday</div>
+                <div class="metric-value" id="originWeekday">-</div>
+              </article>
+              <article class="metric-card panel origin-card">
+                <div class="metric-label">Season</div>
+                <div class="metric-value" id="originSeason">-</div>
+              </article>
+              <article class="metric-card panel origin-card">
+                <div class="metric-label">Decade</div>
+                <div class="metric-value" id="originDecade">-</div>
+              </article>
+              <article class="metric-card panel origin-card full-width">
+                <div class="metric-label">Year Progression</div>
+                <div class="metric-value" id="originYearProgress">-</div>
+                <div class="metric-note">
+                  Your birth date occupies a specific percentage of its year.
+                </div>
+              </article>
+              <article class="metric-card panel origin-card">
+                <div class="metric-label">Day of Year</div>
+                <div class="metric-value" id="originDayOfYear">-</div>
+              </article>
+              <article class="metric-card panel origin-card">
+                <div class="metric-label">Age at Launch</div>
+                <div class="metric-value" id="originAgeAt">-</div>
+              </article>
+              <article class="metric-card panel origin-card">
+                <div class="metric-label">Days Since Origin</div>
+                <div class="metric-value" id="originDaysAlive">-</div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08 ARCHIVE -->
+        <section class="chapter reveal locked" id="archive">
+          <div class="chapter-inner archive-layout">
+            <div>
+              <div class="chapter-label">08 / Archive</div>
+              <h2 class="section-title">A MODERN SUMMARY OF YOU.</h2>
+              <p class="section-copy">
+                A compressed, editorial-grade record of scale: how your life
+                compares to everyday cycles, historical time, and the long frame
+                of Earth itself.
+              </p>
+            </div>
+
+            <div class="archive-grid">
+              <article class="metric-card panel archive-card">
+                <div class="metric-label">Average Life Ratio</div>
+                <div class="metric-value" id="archiveLifeRatio">-</div>
+              </article>
+              <article class="metric-card panel archive-card">
+                <div class="metric-label">Human History Ratio</div>
+                <div class="metric-value" id="archiveHumanRatio">-</div>
+              </article>
+              <article class="metric-card panel archive-card">
+                <div class="metric-label">Earth Ratio</div>
+                <div class="metric-value" id="archiveEarthRatio">-</div>
+              </article>
+              <article class="metric-card panel archive-card full-width">
+                <div class="metric-label">Archive Note</div>
+                <div class="metric-value" id="archiveNote">-</div>
+                <div class="metric-note">
+                  A cinematic summary designed to feel like a modern observatory
+                  readout.
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <span>CHRONOAGE - A personal temporal observatory</span>
+          <span id="siteClock">--:--:--</span>
+        </div>
+      </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
